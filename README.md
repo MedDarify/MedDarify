@@ -3,7 +3,7 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Mohamed%20Darify&fontSize=48&fontColor=ffffff&fontAlignY=38&desc=Full-Stack%20Engineer%20%7C%20Computer%20Science%20Student%20at%201337&descSize=16&descAlignY=58&animation=fadeIn" width="100%" alt="Header banner" />
 
 <a href="https://github.com/mdarify1337/mdarify1337">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3500&pause=1000&color=38BDF8&center=true&vCenter=true&width=640&lines=Building+scalable+web+applications;TypeScript+%7C+React+%7C+Next.js+%7C+Spring+Boot;Clean+code%2C+solid+architecture%2C+real+products" alt="Typing animation" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3500&pause=1000&color=38BDF8&center=true&vCenter=true&width=640&lines=Building+scalable+web+applications;TypeScript+%7C+Go+%7C+React+%7C+Next.js+%7C+Nest.js+%7C+Spring+Boot;Clean+code%2C+solid+architecture%2C+real+products" alt="Typing animation" />
 </a>
 
 <br />
