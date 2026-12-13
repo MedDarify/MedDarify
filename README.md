@@ -18,12 +18,21 @@
 
 ## 👨‍💻 About Me
 
-I'm a **TypeScript full-stack engineer** and a **computer science student at [1337](https://1337.ma)** (42 Network). I design and build web applications end to end: from responsive, type-safe interfaces to robust REST APIs, databases and containerized deployments.
+I'm a **full-stack software engineer** and a **computer science student at [1337](https://1337.ma)** (42 Network). I design and build web applications end to end: type-safe interfaces, robust backend services and APIs, data pipelines, and containerized deployments.
 
-- 🔭 Building production-grade web platforms with **Next.js**, **React** and **Java Spring Boot**
+- 🔭 Building production-grade platforms with **Java Spring Boot**, **Next.js**, **React**, **NestJS** and **PostgreSQL**
+- ⚙️ Writing backend services and CLI tools in **Go** (Gin, gRPC) and **Rust**
+- 🔄 Designing automated **ETL pipelines** in Python and shipping multi-service setups with **Docker** and **Docker Compose**
 - 🧱 Focused on clean architecture, maintainable code and a great developer experience
-- 🌱 Constantly deepening my knowledge of systems programming, DevOps and software design
-- 🤝 Open to collaboration, internships and interesting engineering challenges
+- 🌱 Constantly deepening my knowledge of systems programming, microservices, DevOps and software design
+- 🤝 Open to collaboration and interesting engineering challenges
+
+### 🛠️ Tech Stack
+
+**Languages:** TypeScript · Java · Go · Rust · Python · C · C++ · Bash
+**Backend:** Spring Boot · NestJS · Node.js · Gin · gRPC · GraphQL · REST
+**Frontend:** React · Next.js · Tailwind CSS · Shadcn · daisyUI
+**Data & DevOps:** PostgreSQL · Docker · Docker Compose · Kubernetes · RabbitMQ · Git · GitHub
 
 ---
 
