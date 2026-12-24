@@ -21,8 +21,8 @@ WHITE = "#f5f5f5"
 
 STACK = {
     "Languages": [
-        ("Rust", "rust", "#ffa116"), ("Go", "go", "#00add8"), ("TypeScript", "typescript", "#3178c6"),
-        ("JavaScript", "javascript", "#f7df1e"), ("Java", "openjdk", "#f8981d"), ("Python", "python", "#4b8bbe"),
+        ("TypeScript", "typescript", "#3178c6"), ("JavaScript", "javascript", "#f7df1e"), ("Java", "openjdk", "#f8981d"),
+        ("Go", "go", "#00add8"), ("Rust", "rust", "#ffa116"), ("Python", "python", "#4b8bbe"),
         ("C", "c", "#a8b9cc"), ("C++", "cplusplus", "#659ad2"), ("Swift", "swift", "#f54a2a"),
         ("Bash", "gnubash", "#4eaa25"), ("HTML5", "html5", "#e34f26"), ("CSS3", "css", "#8a63d2"),
     ],
@@ -34,8 +34,8 @@ STACK = {
         ("Chart.js", "chartdotjs", "#ff6384"),
     ],
     "Backend": [
-        ("Axum", "rust", "#ffa116"), ("Gin", "gin", "#008ecf"), ("Spring Boot", "springboot", "#6db33f"),
-        ("NestJS", "nestjs", "#e0234e"), ("Node.js", "nodedotjs", "#5fa04e"), ("FastAPI", "fastapi", "#009688"),
+        ("NestJS", "nestjs", "#e0234e"), ("Node.js", "nodedotjs", "#5fa04e"), ("Spring Boot", "springboot", "#6db33f"),
+        ("Gin", "gin", "#008ecf"), ("Axum", "rust", "#ffa116"), ("FastAPI", "fastapi", "#009688"),
         ("GraphQL", "graphql", "#e10098"), ("gRPC", "grpc", "#4db6ac"), ("REST", "rest", SOFT),
         ("Socket.io", "socketdotio", WHITE), ("JWT", "jsonwebtokens", WHITE), ("Apache Kafka", "apachekafka", WHITE),
         ("RabbitMQ", "rabbitmq", "#ff6600"), ("Microservices", "microservices", SOFT),
