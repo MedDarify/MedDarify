@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/mohamed-darify-37a129226/"><img src="https://img.shields.io/badge/LinkedIn-131a23?style=for-the-badge" alt="LinkedIn" height="30" /></a>
-  <a href="https://github.com/MedDarify"><img src="https://img.shields.io/badge/GitHub-131a23?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" height="30" /></a>
-  <a href="https://leetcode.com/u/mdarify/"><img src="https://img.shields.io/badge/LeetCode-131a23?style=for-the-badge&logo=leetcode&logoColor=FFA116" alt="LeetCode" height="30" /></a>
-  <a href="https://1337.ma"><img src="https://img.shields.io/badge/1337-131a23?style=for-the-badge&logo=42&logoColor=white" alt="1337, 42 Network" height="30" /></a>
+  <a href="https://www.linkedin.com/in/mohamed-darify-37a129226/"><img src="https://img.shields.io/badge/LinkedIn-26313d?style=for-the-badge" alt="LinkedIn" height="30" /></a>
+  <a href="https://github.com/MedDarify"><img src="https://img.shields.io/badge/GitHub-26313d?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" height="30" /></a>
+  <a href="https://leetcode.com/u/mdarify/"><img src="https://img.shields.io/badge/LeetCode-26313d?style=for-the-badge&logo=leetcode&logoColor=FFA116" alt="LeetCode" height="30" /></a>
+  <a href="https://1337.ma"><img src="https://img.shields.io/badge/1337-26313d?style=for-the-badge&logo=42&logoColor=white" alt="1337, 42 Network" height="30" /></a>
 </p>
 
 ## About me
@@ -33,72 +33,72 @@ I'm a **full-stack software engineer** and a **computer science student at [1337
   <tr>
     <td width="120"><b>Languages</b></td>
     <td>
-      <img src="https://img.shields.io/badge/TypeScript-131a23?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript" height="26" />
-      <img src="https://img.shields.io/badge/JavaScript-131a23?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" height="26" />
-      <img src="https://img.shields.io/badge/Java-131a23?style=for-the-badge&logo=openjdk&logoColor=F8981D" alt="Java" height="26" />
-      <img src="https://img.shields.io/badge/Go-131a23?style=for-the-badge&logo=go&logoColor=00ADD8" alt="Go" height="26" />
-      <img src="https://img.shields.io/badge/Rust-131a23?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" height="26" />
-      <img src="https://img.shields.io/badge/Python-131a23?style=for-the-badge&logo=python&logoColor=4B8BBE" alt="Python" height="26" />
-      <img src="https://img.shields.io/badge/C-131a23?style=for-the-badge&logo=c&logoColor=A8B9CC" alt="C" height="26" />
-      <img src="https://img.shields.io/badge/C%2B%2B-131a23?style=for-the-badge&logo=cplusplus&logoColor=659AD2" alt="C++" height="26" />
-      <img src="https://img.shields.io/badge/Swift-131a23?style=for-the-badge&logo=swift&logoColor=F54A2A" alt="Swift" height="26" />
-      <img src="https://img.shields.io/badge/Bash-131a23?style=for-the-badge&logo=gnubash&logoColor=4EAA25" alt="Bash" height="26" />
-      <img src="https://img.shields.io/badge/HTML5-131a23?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5" height="26" />
-      <img src="https://img.shields.io/badge/CSS3-131a23?style=for-the-badge&logo=css&logoColor=8A63D2" alt="CSS3" height="26" />
+      <img src="https://img.shields.io/badge/TypeScript-26313d?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript" height="26" />
+      <img src="https://img.shields.io/badge/JavaScript-26313d?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" height="26" />
+      <img src="https://img.shields.io/badge/Java-26313d?style=for-the-badge&logo=openjdk&logoColor=F8981D" alt="Java" height="26" />
+      <img src="https://img.shields.io/badge/Go-26313d?style=for-the-badge&logo=go&logoColor=00ADD8" alt="Go" height="26" />
+      <img src="https://img.shields.io/badge/Rust-26313d?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" height="26" />
+      <img src="https://img.shields.io/badge/Python-26313d?style=for-the-badge&logo=python&logoColor=4B8BBE" alt="Python" height="26" />
+      <img src="https://img.shields.io/badge/C-26313d?style=for-the-badge&logo=c&logoColor=A8B9CC" alt="C" height="26" />
+      <img src="https://img.shields.io/badge/C%2B%2B-26313d?style=for-the-badge&logo=cplusplus&logoColor=659AD2" alt="C++" height="26" />
+      <img src="https://img.shields.io/badge/Swift-26313d?style=for-the-badge&logo=swift&logoColor=F54A2A" alt="Swift" height="26" />
+      <img src="https://img.shields.io/badge/Bash-26313d?style=for-the-badge&logo=gnubash&logoColor=4EAA25" alt="Bash" height="26" />
+      <img src="https://img.shields.io/badge/HTML5-26313d?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5" height="26" />
+      <img src="https://img.shields.io/badge/CSS3-26313d?style=for-the-badge&logo=css&logoColor=8A63D2" alt="CSS3" height="26" />
     </td>
   </tr>
   <tr>
     <td width="120"><b>Backend</b></td>
     <td>
-      <img src="https://img.shields.io/badge/Spring%20Boot-131a23?style=for-the-badge&logo=springboot&logoColor=6DB33F" alt="Spring Boot" height="26" />
-      <img src="https://img.shields.io/badge/NestJS-131a23?style=for-the-badge&logo=nestjs&logoColor=E0234E" alt="NestJS" height="26" />
-      <img src="https://img.shields.io/badge/Node.js-131a23?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" height="26" />
-      <img src="https://img.shields.io/badge/Gin-131a23?style=for-the-badge&logo=gin&logoColor=008ECF" alt="Gin" height="26" />
-      <img src="https://img.shields.io/badge/FastAPI-131a23?style=for-the-badge&logo=fastapi&logoColor=009688" alt="FastAPI" height="26" />
-      <img src="https://img.shields.io/badge/GraphQL-131a23?style=for-the-badge&logo=graphql&logoColor=E10098" alt="GraphQL" height="26" />
-      <img src="https://img.shields.io/badge/gRPC-131a23?style=for-the-badge" alt="gRPC" height="26" />
-      <img src="https://img.shields.io/badge/REST-131a23?style=for-the-badge" alt="REST" height="26" />
-      <img src="https://img.shields.io/badge/Socket.io-131a23?style=for-the-badge&logo=socketdotio&logoColor=white" alt="Socket.io" height="26" />
-      <img src="https://img.shields.io/badge/JWT-131a23?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT" height="26" />
-      <img src="https://img.shields.io/badge/Apache%20Kafka-131a23?style=for-the-badge&logo=apachekafka&logoColor=white" alt="Apache Kafka" height="26" />
-      <img src="https://img.shields.io/badge/RabbitMQ-131a23?style=for-the-badge&logo=rabbitmq&logoColor=FF6600" alt="RabbitMQ" height="26" />
-      <img src="https://img.shields.io/badge/Microservices-131a23?style=for-the-badge" alt="Microservices" height="26" />
+      <img src="https://img.shields.io/badge/Spring%20Boot-26313d?style=for-the-badge&logo=springboot&logoColor=6DB33F" alt="Spring Boot" height="26" />
+      <img src="https://img.shields.io/badge/NestJS-26313d?style=for-the-badge&logo=nestjs&logoColor=E0234E" alt="NestJS" height="26" />
+      <img src="https://img.shields.io/badge/Node.js-26313d?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" height="26" />
+      <img src="https://img.shields.io/badge/Gin-26313d?style=for-the-badge&logo=gin&logoColor=008ECF" alt="Gin" height="26" />
+      <img src="https://img.shields.io/badge/FastAPI-26313d?style=for-the-badge&logo=fastapi&logoColor=009688" alt="FastAPI" height="26" />
+      <img src="https://img.shields.io/badge/GraphQL-26313d?style=for-the-badge&logo=graphql&logoColor=E10098" alt="GraphQL" height="26" />
+      <img src="https://img.shields.io/badge/gRPC-26313d?style=for-the-badge" alt="gRPC" height="26" />
+      <img src="https://img.shields.io/badge/REST-26313d?style=for-the-badge" alt="REST" height="26" />
+      <img src="https://img.shields.io/badge/Socket.io-26313d?style=for-the-badge&logo=socketdotio&logoColor=white" alt="Socket.io" height="26" />
+      <img src="https://img.shields.io/badge/JWT-26313d?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT" height="26" />
+      <img src="https://img.shields.io/badge/Apache%20Kafka-26313d?style=for-the-badge&logo=apachekafka&logoColor=white" alt="Apache Kafka" height="26" />
+      <img src="https://img.shields.io/badge/RabbitMQ-26313d?style=for-the-badge&logo=rabbitmq&logoColor=FF6600" alt="RabbitMQ" height="26" />
+      <img src="https://img.shields.io/badge/Microservices-26313d?style=for-the-badge" alt="Microservices" height="26" />
     </td>
   </tr>
   <tr>
     <td width="120"><b>Frontend</b></td>
     <td>
-      <img src="https://img.shields.io/badge/React-131a23?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" height="26" />
-      <img src="https://img.shields.io/badge/Next.js-131a23?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" height="26" />
-      <img src="https://img.shields.io/badge/Redux-131a23?style=for-the-badge&logo=redux&logoColor=8B5FC7" alt="Redux" height="26" />
-      <img src="https://img.shields.io/badge/React%20Query-131a23?style=for-the-badge&logo=reactquery&logoColor=FF4154" alt="React Query" height="26" />
-      <img src="https://img.shields.io/badge/React%20Hook%20Form-131a23?style=for-the-badge&logo=reacthookform&logoColor=EC5990" alt="React Hook Form" height="26" />
-      <img src="https://img.shields.io/badge/React%20Router-131a23?style=for-the-badge&logo=reactrouter&logoColor=CA4245" alt="React Router" height="26" />
-      <img src="https://img.shields.io/badge/Tailwind%20CSS-131a23?style=for-the-badge&logo=tailwindcss&logoColor=38B2AC" alt="Tailwind CSS" height="26" />
-      <img src="https://img.shields.io/badge/shadcn%2Fui-131a23?style=for-the-badge&logo=shadcnui&logoColor=white" alt="shadcn/ui" height="26" />
-      <img src="https://img.shields.io/badge/daisyUI-131a23?style=for-the-badge&logo=daisyui&logoColor=FFC63A" alt="daisyUI" height="26" />
-      <img src="https://img.shields.io/badge/Sass-131a23?style=for-the-badge&logo=sass&logoColor=CC6699" alt="Sass" height="26" />
-      <img src="https://img.shields.io/badge/Chart.js-131a23?style=for-the-badge&logo=chartdotjs&logoColor=FF6384" alt="Chart.js" height="26" />
+      <img src="https://img.shields.io/badge/React-26313d?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" height="26" />
+      <img src="https://img.shields.io/badge/Next.js-26313d?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" height="26" />
+      <img src="https://img.shields.io/badge/Redux-26313d?style=for-the-badge&logo=redux&logoColor=8B5FC7" alt="Redux" height="26" />
+      <img src="https://img.shields.io/badge/React%20Query-26313d?style=for-the-badge&logo=reactquery&logoColor=FF4154" alt="React Query" height="26" />
+      <img src="https://img.shields.io/badge/React%20Hook%20Form-26313d?style=for-the-badge&logo=reacthookform&logoColor=EC5990" alt="React Hook Form" height="26" />
+      <img src="https://img.shields.io/badge/React%20Router-26313d?style=for-the-badge&logo=reactrouter&logoColor=CA4245" alt="React Router" height="26" />
+      <img src="https://img.shields.io/badge/Tailwind%20CSS-26313d?style=for-the-badge&logo=tailwindcss&logoColor=38B2AC" alt="Tailwind CSS" height="26" />
+      <img src="https://img.shields.io/badge/shadcn%2Fui-26313d?style=for-the-badge&logo=shadcnui&logoColor=white" alt="shadcn/ui" height="26" />
+      <img src="https://img.shields.io/badge/daisyUI-26313d?style=for-the-badge&logo=daisyui&logoColor=FFC63A" alt="daisyUI" height="26" />
+      <img src="https://img.shields.io/badge/Sass-26313d?style=for-the-badge&logo=sass&logoColor=CC6699" alt="Sass" height="26" />
+      <img src="https://img.shields.io/badge/Chart.js-26313d?style=for-the-badge&logo=chartdotjs&logoColor=FF6384" alt="Chart.js" height="26" />
     </td>
   </tr>
   <tr>
     <td width="120"><b>Data</b></td>
     <td>
-      <img src="https://img.shields.io/badge/PostgreSQL-131a23?style=for-the-badge&logo=postgresql&logoColor=6C9BD2" alt="PostgreSQL" height="26" />
-      <img src="https://img.shields.io/badge/MariaDB-131a23?style=for-the-badge&logo=mariadb&logoColor=C0765A" alt="MariaDB" height="26" />
-      <img src="https://img.shields.io/badge/Prisma-131a23?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma" height="26" />
+      <img src="https://img.shields.io/badge/PostgreSQL-26313d?style=for-the-badge&logo=postgresql&logoColor=6C9BD2" alt="PostgreSQL" height="26" />
+      <img src="https://img.shields.io/badge/MariaDB-26313d?style=for-the-badge&logo=mariadb&logoColor=C0765A" alt="MariaDB" height="26" />
+      <img src="https://img.shields.io/badge/Prisma-26313d?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma" height="26" />
     </td>
   </tr>
   <tr>
     <td width="120"><b>DevOps</b></td>
     <td>
-      <img src="https://img.shields.io/badge/Docker-131a23?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker" height="26" />
-      <img src="https://img.shields.io/badge/Docker%20Compose-131a23?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker Compose" height="26" />
-      <img src="https://img.shields.io/badge/Kubernetes-131a23?style=for-the-badge&logo=kubernetes&logoColor=5B8DEF" alt="Kubernetes" height="26" />
-      <img src="https://img.shields.io/badge/Nginx-131a23?style=for-the-badge&logo=nginx&logoColor=009639" alt="Nginx" height="26" />
-      <img src="https://img.shields.io/badge/Git-131a23?style=for-the-badge&logo=git&logoColor=F05033" alt="Git" height="26" />
-      <img src="https://img.shields.io/badge/GitHub-131a23?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" height="26" />
-      <img src="https://img.shields.io/badge/npm-131a23?style=for-the-badge&logo=npm&logoColor=CB3837" alt="npm" height="26" />
+      <img src="https://img.shields.io/badge/Docker-26313d?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker" height="26" />
+      <img src="https://img.shields.io/badge/Docker%20Compose-26313d?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker Compose" height="26" />
+      <img src="https://img.shields.io/badge/Kubernetes-26313d?style=for-the-badge&logo=kubernetes&logoColor=5B8DEF" alt="Kubernetes" height="26" />
+      <img src="https://img.shields.io/badge/Nginx-26313d?style=for-the-badge&logo=nginx&logoColor=009639" alt="Nginx" height="26" />
+      <img src="https://img.shields.io/badge/Git-26313d?style=for-the-badge&logo=git&logoColor=F05033" alt="Git" height="26" />
+      <img src="https://img.shields.io/badge/GitHub-26313d?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" height="26" />
+      <img src="https://img.shields.io/badge/npm-26313d?style=for-the-badge&logo=npm&logoColor=CB3837" alt="npm" height="26" />
     </td>
   </tr>
 </table>

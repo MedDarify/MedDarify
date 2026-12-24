@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250" role="img" aria-labelledby="t">
+<title id="t">Mohamed Darify, full-stack engineer and computer science student at 1337</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0b1620"/><stop offset=".55" stop-color="#143040"/><stop offset="1" stop-color="#1f5068"/>
+  </linearGradient>
+  <clipPath id="card"><rect width="860" height="250" rx="16"/></clipPath>
+</defs>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+  .code { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; fill: #c9d6e2; white-space: pre; }
+  .k { fill: #7dd3fc; } .s { fill: #fcd38a; } .m { fill: #8fa3b3; }
+  .role { opacity: 0; } .first { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .role { animation: role 12s infinite; }
+    .r2 { animation-delay: 4s; } .r3 { animation-delay: 8s; }
+    .line { animation: line .4s ease-out backwards; }
+    .wave { animation: drift 14s ease-in-out infinite alternate; }
+  }
+  @keyframes role { 0% { opacity: 0; transform: translateY(6px); } 4%, 30% { opacity: 1; transform: none; } 34%, 100% { opacity: 0; transform: translateY(-6px); } }
+  @keyframes line { from { opacity: 0; transform: translateX(-6px); } }
+  @keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(0); } }
+</style>
+<g clip-path="url(#card)">
+  <rect width="860" height="250" fill="url(#bg)"/>
+  <path class="wave" d="M-60 214C80 180 180 236 330 212S600 176 740 206 900 214 980 196V250H-60Z" fill="#38bdf8" opacity=".10"/>
+  <path class="wave" style="animation-duration:20s" d="M-60 228C100 206 240 246 420 226S720 204 980 226V250H-60Z" fill="#38bdf8" opacity=".12"/>
+</g>
+<g class="sans">
+  <text x="40" y="104" font-size="42" font-weight="700" fill="#f3f8fc">Mohamed Darify</text>
+  <g font-size="18" fill="#7dd3fc" font-weight="500">
+    <text class="role first" x="41" y="138">Full-stack engineer</text>
+    <text class="role r2" x="41" y="138">Computer science student at 1337</text>
+    <text class="role r3" x="41" y="138">1,000+ LeetCode problems solved</text>
+  </g>
+  <text x="41" y="172" font-size="14" fill="#a9bccb">Spring Boot, NestJS and Go on the server. React and Next.js in front.</text>
+</g>
+<g transform="translate(520 38)">
+  <rect width="306" height="168" rx="12" fill="#0a121a" opacity=".86"/>
+  <rect x=".5" y=".5" width="305" height="167" rx="11.5" fill="none" stroke="#3a5a6d"/>
+  <text class="code m" x="18" y="26" style="font-size:12px">main.go</text>
+  <path d="M0 38H306" stroke="#24384a"/>
+  <g class="code">
+    <text class="line" style="animation-delay:.2s" x="18" y="62" xml:space="preserve">me := <tspan class="k">Engineer</tspan>{</text>
+    <text class="line" style="animation-delay:.4s" x="18" y="84" xml:space="preserve">  School: <tspan class="s">"1337, 42 Network"</tspan>,</text>
+    <text class="line" style="animation-delay:.6s" x="18" y="106" xml:space="preserve">  Builds: <tspan class="s">"web apps, end to end"</tspan>,</text>
+    <text class="line" style="animation-delay:.8s" x="18" y="128" xml:space="preserve">  Solving: <tspan class="k">true</tspan>, <tspan class="m">// every day</tspan></text>
+    <text class="line" style="animation-delay:1s" x="18" y="150" xml:space="preserve">}</text>
+  </g>
+</g>
+</svg>
