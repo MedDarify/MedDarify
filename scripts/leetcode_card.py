@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws assets/leetcode.svg from public LeetCode data. Standard library only.
+"""Draws assets/leetcode.svg and leetcode-light.svg from public LeetCode data. Standard library only.
 
     python scripts/leetcode_card.py                    # fetch live data
     python scripts/leetcode_card.py --data answer.json # use a saved API answer
@@ -19,9 +19,11 @@ import subprocess
 import sys
 import time
 import urllib.request
-from html import escape
 from pathlib import Path
 from urllib.parse import urljoin
+
+from card import ACCENT, GAP, GREEN, MARGIN, MUTED, PANEL, SOFT, STRIPE, TEXT, TRACK, WIDTH
+from card import bar, chips, frame, panel, save, shorten, text, text_width, tiles
 
 QUERY = """
 query card($user: String!) {
@@ -52,11 +54,8 @@ query card($user: String!) {
 }
 """
 
-# LeetCode's own dark theme.
-BACKGROUND, PANEL, TRACK, BORDER = "#1a1a1a", "#282828", "#3a3a3a", "#333333"
-TEXT, SOFT, MUTED, ACCENT = "#f5f5f5", "#bfbfbf", "#9a9a9a", "#ffa116"
-LEVELS = {"Easy": "#1cbaba", "Medium": "#ffb700", "Hard": "#f8615c"}
-HEAT = ["#3a3a3a", "#0e5a2c", "#16893f", "#2cbb5d", "#7fe19b"]
+LEVELS = {"Easy": "@easy@", "Medium": "@medium@", "Hard": "@hard@"}
+HEAT = ["@heat0@", "@heat1@", "@heat2@", "@heat3@", "@heat4@"]
 LANGUAGES = {
     "cpp": "C++", "java": "Java", "python": "Python", "python3": "Python", "mysql": "MySQL",
     "mssql": "SQL Server", "oraclesql": "Oracle", "c": "C", "csharp": "C#", "javascript": "JavaScript",
@@ -65,7 +64,6 @@ LANGUAGES = {
     "racket": "Racket", "erlang": "Erlang", "elixir": "Elixir", "pythondata": "Pandas",
     "postgresql": "PostgreSQL",
 }
-WIDTH, MARGIN, GAP = 860, 24, 16
 BADGE_COLUMNS = 7
 DAY = 86400
 ICONS = Path(__file__).resolve().parent.parent / "assets" / "badges"
@@ -126,68 +124,6 @@ def streak(days, today):
 
 
 # ------------------------------------------------------------------ drawing
-def text_width(value, size):
-    """Good enough estimate for the system fonts GitHub falls back to."""
-    total = 0
-    for char in value:
-        if char in "iljtfrI.,:;'|!()[]- ":
-            total += 0.34
-        elif char in "mwMW@%":
-            total += 0.88
-        elif char.isupper():
-            total += 0.68
-        else:
-            total += 0.57
-    return total * size
-
-
-def shorten(value, size, limit):
-    if text_width(value, size) <= limit:
-        return value
-    while value and text_width(value + "…", size) > limit:
-        value = value[:-1]
-    return value.rstrip() + "…"
-
-
-def text(x, y, value, size=13, color=TEXT, weight=400, anchor="start"):
-    return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{color}" '
-            f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
-
-
-def panel(x, y, w, h, title=None, note=None):
-    out = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>'
-    if title:
-        out += text(x + 18, y + 27, title, 13, SOFT, 600)
-    if note:
-        out += text(x + w - 18, y + 27, note, 12, MUTED, anchor="end")
-    return out
-
-
-def bar(x, y, w, share, color, height=6):
-    filled = max(height, w * min(1, share)) if share > 0 else 0
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{height}" rx="{height / 2}" fill="{TRACK}"/>'
-            f'<rect class="grow" x="{x}" y="{y}" width="{filled:.1f}" height="{height}" rx="{height / 2}" fill="{color}"/>')
-
-
-def chips(x, y, width, items, rows):
-    """Wrapped pills. `items` are (name, value) pairs; returns the drawing and how many fitted."""
-    out, cx, row = "", x, 0
-    for index, (name, value) in enumerate(items):
-        value = "" if value is None else str(value)
-        inner = text_width(name, 12) + (text_width(value, 12) + 7 if value else 0)
-        w = inner + 20
-        if cx + w > x + width:
-            row, cx = row + 1, x
-            if row == rows:
-                return out, index
-        cy = y + row * 30
-        out += f'<rect x="{cx:.1f}" y="{cy}" width="{w:.1f}" height="23" rx="11.5" fill="{TRACK}"/>'
-        out += (f'<text x="{cx + 10:.1f}" y="{cy + 15.8:.1f}" font-size="12" fill="{TEXT}">{escape(name)}'
-                + (f'<tspan dx="6" fill="{MUTED}">{escape(value)}</tspan>' if value else "") + "</text>")
-        cx += w + 7
-    return out, len(items)
-
-
 def solved_panel(x, y, w, h, user, totals):
     solved = by_level(user["submitStats"]["acSubmissionNum"], "count")
     beats = by_level(user.get("problemsSolvedBeatsStats") or [], "percentage")
@@ -258,17 +194,6 @@ def contest_panel(x, y, w, h, ranking, history):
     return out
 
 
-def tiles(x, y, w, h, items):
-    width = (w - GAP * (len(items) - 1)) / len(items)
-    out = ""
-    for index, (value, label) in enumerate(items):
-        left = x + index * (width + GAP)
-        out += f'<rect x="{left:.1f}" y="{y}" width="{width:.1f}" height="{h}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>'
-        out += text(left + 16, y + 33, value, 22, TEXT, 700)
-        out += text(left + 16, y + 53, label, 12, MUTED)
-    return out
-
-
 def heatmap(x, y, w, h, days, today):
     """Submissions per day, with each month as its own block, as on LeetCode."""
     first = today - 364 * DAY
@@ -328,8 +253,8 @@ def recent_panel(x, y, w, h, rows):
         top = y + 42 + index * 34
         when = dt.datetime.fromtimestamp(int(row["timestamp"]), dt.timezone.utc).strftime("%b %-d")
         if index % 2 == 0:
-            out += f'<rect x="{x + 10}" y="{top}" width="{w - 20}" height="34" rx="6" fill="#333333"/>'
-        out += f'<path d="M{x + 22} {top + 17.5}l4 4 7.500-8.500" fill="none" stroke="#2cbb5d" stroke-width="2"/>'
+            out += f'<rect x="{x + 10}" y="{top}" width="{w - 20}" height="34" rx="6" fill="{STRIPE}"/>'
+        out += f'<path d="M{x + 22} {top + 17.5}l4 4 7.500-8.500" fill="none" stroke="{GREEN}" stroke-width="2"/>'
         out += text(x + 44, top + 21.5, shorten(row["title"], 14, w - 290), 14, TEXT, 500)
         out += text(x + w - 100, top + 21.5, LANGUAGES.get(row["lang"], row["lang"]), 12, SOFT, anchor="end")
         out += text(x + w - 24, top + 21.5, when, 12, MUTED, anchor="end")
@@ -425,39 +350,14 @@ def draw(data, today):
     y += 336 + GAP
     parts.append(recent_panel(MARGIN, y, inner, 258, data.get("recentAcSubmissionList") or []))
     y += 258
-    height = y + 42
-
-    name = user["username"]
-    updated = dt.datetime.fromtimestamp(today, dt.timezone.utc).strftime("%b %-d, %Y")
-    body = "".join(f'<g class="in" style="animation-delay:{i * 70}ms">{part}</g>' for i, part in enumerate(parts))
     solved = by_level(user["submitStats"]["acSubmissionNum"], "count")["All"]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" role="img" aria-labelledby="t d">
-<title id="t">LeetCode profile of {escape(name)}</title>
-<desc id="d">{solved:,} problems solved, global rank {user["profile"]["ranking"]:,}. Updated {updated}.</desc>
-<style>
-text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }}
-@media (prefers-reduced-motion: no-preference) {{
-  .in {{ animation: in .5s ease-out backwards; }}
-  .grow {{ transform-box: fill-box; transform-origin: left; animation: grow .9s .3s cubic-bezier(.2,.7,.2,1) backwards; }}
-}}
-@keyframes in {{ from {{ opacity: 0; transform: translateY(8px); }} }}
-@keyframes grow {{ from {{ transform: scaleX(0); }} }}
-</style>
-<rect x=".5" y=".5" width="{WIDTH - 1}" height="{height - 1}" rx="16" fill="{BACKGROUND}" stroke="{BORDER}"/>
-{text(MARGIN, 52, "LeetCode", 26, TEXT, 700)}
-{text(MARGIN + text_width("LeetCode", 26) + 14, 52, "@" + name, 16, MUTED)}
-{text(WIDTH - MARGIN, 40, f'#{user["profile"]["ranking"]:,}', 20, TEXT, 700, "end")}
-{text(WIDTH - MARGIN, 58, "Global rank", 12, MUTED, anchor="end")}
-{body}
-{text(WIDTH - MARGIN, height - 15, f"Updated {updated}", 11, MUTED, anchor="end")}
-</svg>
-"""
+    return frame("LeetCode", user["username"], user["profile"]["ranking"], y, parts, today,
+                 f"{solved:,} problems solved, global rank {user['profile']['ranking']:,}.")
 
 
 def main():
     options = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     options.add_argument("--user", default="mdarify")
-    options.add_argument("--out", default="assets/leetcode.svg")
     options.add_argument("--data", help="saved API answer to use instead of the network")
     options = options.parse_args()
 
@@ -466,10 +366,7 @@ def main():
     if not data.get("matchedUser") or not data.get("allQuestionsCount"):
         sys.exit(f"Unexpected answer from LeetCode, the previous card is kept: {answer.get('errors')}")
     today = int(time.time()) // DAY * DAY
-    out = Path(options.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(draw(data, today), encoding="utf-8")
-    print(f"wrote {out}")
+    save("leetcode", draw(data, today))
 
 
 if __name__ == "__main__":
