@@ -3,16 +3,25 @@
 
     python scripts/leetcode_card.py                    # fetch live data
     python scripts/leetcode_card.py --data answer.json # use a saved API answer
+
+Badge artwork is downloaded once into assets/badges/ and built into the card, because
+GitHub does not load outside images from inside an SVG. Shrinking new artwork uses `sips`,
+which ships with macOS; elsewhere a badge without saved artwork gets a plain medal.
 """
 import argparse
+import base64
 import datetime as dt
 import json
 import math
+import re
+import shutil
+import subprocess
 import sys
 import time
 import urllib.request
 from html import escape
 from pathlib import Path
+from urllib.parse import urljoin
 
 QUERY = """
 query card($user: String!) {
@@ -32,7 +41,8 @@ query card($user: String!) {
       fundamental { tagName problemsSolved }
     }
     userCalendar { totalActiveDays submissionCalendar }
-    badges { displayName creationDate }
+    badges { displayName creationDate icon medal { slug } }
+    upcomingBadges { name icon progress }
   }
   userContestRanking(username: $user) {
     attendedContestsCount rating globalRanking totalParticipants topPercentage badge { name }
@@ -42,10 +52,11 @@ query card($user: String!) {
 }
 """
 
-BACKGROUND, PANEL, TRACK, BORDER = "#0d1117", "#131a23", "#222c38", "#2a3441"
-TEXT, SOFT, MUTED, ACCENT = "#e6edf3", "#b3bfcb", "#8794a2", "#38bdf8"
-LEVELS = {"Easy": "#14a38b", "Medium": "#d08a00", "Hard": "#e5484d"}
-HEAT = ["#1b2430", "#10495f", "#12749a", "#22a3d6", "#7dd3fc"]
+# LeetCode's own dark theme.
+BACKGROUND, PANEL, TRACK, BORDER = "#1a1a1a", "#282828", "#3a3a3a", "#333333"
+TEXT, SOFT, MUTED, ACCENT = "#f5f5f5", "#bfbfbf", "#9a9a9a", "#ffa116"
+LEVELS = {"Easy": "#1cbaba", "Medium": "#ffb700", "Hard": "#f8615c"}
+HEAT = ["#3a3a3a", "#0e5a2c", "#16893f", "#2cbb5d", "#7fe19b"]
 LANGUAGES = {
     "cpp": "C++", "java": "Java", "python": "Python", "python3": "Python", "mysql": "MySQL",
     "mssql": "SQL Server", "oraclesql": "Oracle", "c": "C", "csharp": "C#", "javascript": "JavaScript",
@@ -55,7 +66,9 @@ LANGUAGES = {
     "postgresql": "PostgreSQL",
 }
 WIDTH, MARGIN, GAP = 860, 24, 16
+BADGE_COLUMNS = 7
 DAY = 86400
+ICONS = Path(__file__).resolve().parent.parent / "assets" / "badges"
 
 
 # ------------------------------------------------------------------ data
@@ -75,6 +88,27 @@ def fetch(user):
             print(f"attempt {attempt + 1} failed: {error}", file=sys.stderr)
             time.sleep(5 * (attempt + 1))
     sys.exit("LeetCode did not answer. The previous card is kept.")
+
+
+def badge_icon(slug, url):
+    """The badge artwork as a data URI, or None if it cannot be had."""
+    saved = ICONS / (re.sub(r"[^a-z0-9-]", "", slug.lower()) + ".png")
+    if not saved.exists() and url and shutil.which("sips"):
+        ICONS.mkdir(parents=True, exist_ok=True)
+        raw = saved.with_suffix(".download")
+        try:
+            request = urllib.request.Request(urljoin("https://leetcode.com/", url), headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(request, timeout=30) as answer:
+                raw.write_bytes(answer.read())
+            subprocess.run(["sips", "-s", "format", "png", "-Z", "128", str(raw), "--out", str(saved)],
+                           check=True, capture_output=True)
+        except Exception as error:
+            print(f"no artwork for {slug}: {error}", file=sys.stderr)
+        finally:
+            raw.unlink(missing_ok=True)
+    if not saved.exists():
+        return None
+    return "data:image/png;base64," + base64.b64encode(saved.read_bytes()).decode()
 
 
 def by_level(rows, field):
@@ -158,27 +192,34 @@ def solved_panel(x, y, w, h, user, totals):
     solved = by_level(user["submitStats"]["acSubmissionNum"], "count")
     beats = by_level(user.get("problemsSolvedBeatsStats") or [], "percentage")
     out = panel(x, y, w, h, "Problems solved")
-    cx, cy, radius = x + 78, y + 112, 50
+    cx, cy, radius = x + 78, y + 112, 56
     around = 2 * math.pi * radius
-    out += f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{TRACK}" stroke-width="9"/>'
-    start = 0
-    for level, color in LEVELS.items():  # share of all LeetCode problems
-        length = around * solved[level] / max(1, totals["All"])
-        if length:
-            out += (f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{color}" stroke-width="9" '
-                    f'stroke-dasharray="{max(1, length - 2):.2f} {around:.2f}" stroke-dashoffset="{-start:.2f}" '
-                    f'transform="rotate(-90 {cx} {cy})"/>')
-        start += length
-    out += text(cx, cy + 5, f'{solved["All"]:,}', 25, TEXT, 700, "middle")
-    out += text(cx, cy + 23, f'of {totals["All"]:,}', 12, MUTED, anchor="middle")
-    left, right = x + 156, x + w - 18
+    # An open ring like LeetCode's: one stretch per level, bright as far as it is solved.
+    sweep, gap, start = around * 0.78, 12, 0
+    room = sweep - gap * (len(LEVELS) - 1)
+    turn = 90 + 360 * (1 - 0.78) / 2
+
+    def arc(length, color, opacity):
+        return (f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{color}" stroke-width="6" '
+                f'stroke-linecap="round" stroke-opacity="{opacity}" stroke-dasharray="{length:.2f} {around:.2f}" '
+                f'stroke-dashoffset="{-start:.2f}" transform="rotate({turn:.1f} {cx} {cy})"/>')
+
+    for level, color in LEVELS.items():
+        length = room * totals[level] / max(1, totals["All"])
+        out += arc(length, color, 0.25)
+        if solved[level]:
+            out += arc(length * min(1, solved[level] / max(1, totals[level])), color, 1)
+        start += length + gap
+    out += text(cx, cy + 5, f'{solved["All"]:,}', 27, TEXT, 700, "middle")
+    out += text(cx, cy + 24, f'of {totals["All"]:,}', 12, MUTED, anchor="middle")
+    left, wide = x + 156, w - 156 - 14
     for index, (level, color) in enumerate(LEVELS.items()):
-        top = y + 62 + index * 44
-        out += text(left, top, level, 13, TEXT, 600)
+        top = y + 40 + index * 47
+        out += f'<rect x="{left}" y="{top}" width="{wide}" height="41" rx="8" fill="{TRACK}"/>'
+        out += text(left + 12, top + 25.5, level, 13, color, 600)
+        out += text(left + 70, top + 25.5, f"{solved[level]:,}/{totals[level]:,}", 13, TEXT, 600)
         if beats.get(level):
-            out += text(left + 56, top, f"beats {beats[level]:.1f}%", 12, MUTED)
-        out += text(right, top, f"{solved[level]:,} / {totals[level]:,}", 12, SOFT, anchor="end")
-        out += bar(left, top + 9, right - left, solved[level] / max(1, totals[level]), color)
+            out += text(left + wide - 10, top + 25.5, f"beats {beats[level]:.1f}%", 11, SOFT, anchor="end")
     return out
 
 
@@ -229,26 +270,32 @@ def tiles(x, y, w, h, items):
 
 
 def heatmap(x, y, w, h, days, today):
+    """Submissions per day, with each month as its own block, as on LeetCode."""
     first = today - 364 * DAY
     total = sum(n for day, n in days.items() if day >= first)
     out = panel(x, y, w, h, "Last 12 months", f"{total:,} submissions")
-    weekday = lambda day: (dt.datetime.fromtimestamp(day, dt.timezone.utc).weekday() + 1) % 7  # Sunday = 0
-    grid_start = first - weekday(first) * DAY
-    weeks = (today - grid_start) // (7 * DAY) + 1
-    pitch = (w - 36) / weeks
-    size, top, month, labelled = pitch - 3, y + 60, None, -9
-    day = first
-    while day <= today:
-        week, date = (day - grid_start) // (7 * DAY), dt.datetime.fromtimestamp(day, dt.timezone.utc)
-        n = days.get(day, 0)
+    cells, months, column, month = [], [], 0, None
+    for day in range(first, today + DAY, DAY):
+        date = dt.datetime.fromtimestamp(day, dt.timezone.utc)
+        weekday = (date.weekday() + 1) % 7  # Sunday = 0
+        if (date.year, date.month) != month:
+            if month:
+                column += 1.7  # next column plus a gap
+            month = (date.year, date.month)
+            months.append([date.strftime("%b"), column, column])
+        elif weekday == 0:
+            column += 1
+        months[-1][2] = column
+        cells.append((column, weekday, days.get(day, 0)))
+    pitch = (w - 36 + 2.5) / (column + 1)
+    size, top = pitch - 2.5, y + 44
+    for column, weekday, n in cells:
         level = 0 if not n else 1 if n < 3 else 2 if n < 8 else 3 if n < 20 else 4
-        left = x + 18 + week * pitch
-        out += f'<rect x="{left:.1f}" y="{top + weekday(day) * pitch:.1f}" width="{size:.1f}" height="{size:.1f}" rx="2.5" fill="{HEAT[level]}"/>'
-        if date.month != month and date.day <= 7 and week - labelled >= 3 and week < weeks - 1:
-            out += text(left, top - 8, date.strftime("%b"), 11, MUTED)
-            labelled = week
-        month = date.month
-        day += DAY
+        out += (f'<rect x="{x + 18 + column * pitch:.1f}" y="{top + weekday * pitch:.1f}" width="{size:.1f}" '
+                f'height="{size:.1f}" rx="2" fill="{HEAT[level]}"/>')
+    for name, start, end in months:
+        if end - start >= 2:  # too narrow for a label otherwise
+            out += text(x + 18 + ((start + end) * pitch + size) / 2, top + 7 * pitch + 14, name, 11, MUTED, anchor="middle")
     return out
 
 
@@ -278,25 +325,71 @@ def topics_panel(x, y, w, h, groups):
 def recent_panel(x, y, w, h, rows):
     out = panel(x, y, w, h, "Recently solved")
     for index, row in enumerate(rows[:6]):
-        top = y + 56 + index * 25
+        top = y + 42 + index * 34
         when = dt.datetime.fromtimestamp(int(row["timestamp"]), dt.timezone.utc).strftime("%b %-d")
-        language = LANGUAGES.get(row["lang"], row["lang"])
-        right = f"{language} · {when}"
-        out += text(x + 18, top, shorten(row["title"], 13, w - 54 - text_width(right, 12)), 13)
-        out += text(x + w - 18, top, right, 12, MUTED, anchor="end")
+        if index % 2 == 0:
+            out += f'<rect x="{x + 10}" y="{top}" width="{w - 20}" height="34" rx="6" fill="#333333"/>'
+        out += f'<path d="M{x + 22} {top + 17.5}l4 4 7.500-8.500" fill="none" stroke="#2cbb5d" stroke-width="2"/>'
+        out += text(x + 44, top + 21.5, shorten(row["title"], 14, w - 290), 14, TEXT, 500)
+        out += text(x + w - 100, top + 21.5, LANGUAGES.get(row["lang"], row["lang"]), 12, SOFT, anchor="end")
+        out += text(x + w - 24, top + 21.5, when, 12, MUTED, anchor="end")
     return out
 
 
-def badges_panel(x, y, w, h, badges):
-    out = panel(x, y, w, h, "Badges", f"{len(badges)} earned")
+def badge_label(badge):
+    """The name in at most two lines, with the year on monthly challenges."""
+    name = badge["displayName"].replace(" Badge", "")
+    if name.endswith("LeetCoding Challenge"):
+        name = f'{name.split()[0]} {badge["creationDate"][:4]} challenge'
+    words, lines = name.split(), [""]
+    for word in words:
+        joined = f"{lines[-1]} {word}".strip()
+        if lines[-1] and text_width(joined, 12) > 100:
+            lines.append(word)
+        else:
+            lines[-1] = joined
+    return lines[:2]
 
+
+def badge_cells(user):
+    """(artwork, label lines, earned) for every badge, then the next one being worked on."""
     def rank(badge):  # yearly and monthly badges go last
         name = badge["displayName"]
         return name[-4:].isdigit() or name.endswith("LeetCoding Challenge")
 
-    names = [(b["displayName"].replace(" Badge", ""), None) for b in sorted(badges, key=rank)]
-    drawing, shown = chips(x + 18, y + 42, w - 36, names, 5)
-    return out + drawing + (text(x + w - 18, y + h - 12, f"+{len(names) - shown} more", 12, MUTED, anchor="end") if shown < len(names) else "")
+    cells = []
+    for badge in sorted(user.get("badges") or [], key=rank):
+        slug = (badge.get("medal") or {}).get("slug") or badge["displayName"].replace(" ", "-")
+        cells.append((badge_icon(slug, badge.get("icon")), badge_label(badge), True))
+    started = [b for b in user.get("upcomingBadges") or [] if 0 < b["progress"] < 100]
+    if started:
+        following = max(started, key=lambda b: b["progress"])
+        art = badge_icon(Path(following["icon"]).stem, following["icon"])
+        name = following["name"].replace("LeetCoding Challenge", "challenge")
+        cells.append((art, [name, f'{following["progress"]:g}% done'], False))
+    return cells
+
+
+def badges_height(cells):
+    return 50 + 112 * math.ceil(len(cells) / BADGE_COLUMNS)
+
+
+def badges_panel(x, y, w, h, cells):
+    earned = sum(1 for cell in cells if cell[2])
+    out = panel(x, y, w, h, "Badges", f"{earned} earned")
+    pitch, size = (w - 20) / BADGE_COLUMNS, 68
+    for index, (art, label, got) in enumerate(cells):
+        cx = x + 10 + pitch * (index % BADGE_COLUMNS + 0.5)
+        top = y + 42 + 112 * (index // BADGE_COLUMNS)
+        fade = "" if got else ' opacity=".4"'
+        if art:
+            out += f'<image x="{cx - size / 2:.1f}" y="{top}" width="{size}" height="{size}" href="{art}"{fade}/>'
+        else:
+            out += (f'<g{fade}><circle cx="{cx:.1f}" cy="{top + 34}" r="27" fill="{TRACK}" stroke="{ACCENT}" stroke-width="4"/>'
+                    f'<path d="M{cx - 11:.1f} {top + 34}l8 8 14-16" fill="none" stroke="{ACCENT}" stroke-width="4"/></g>')
+        for line, value in enumerate(label):
+            out += text(cx, top + size + 15 + line * 15, value, 12, TEXT if got else MUTED, anchor="middle")
+    return out
 
 
 def draw(data, today):
@@ -321,14 +414,17 @@ def draw(data, today):
         (f"{submitted:,}", "Total submissions"),
     ]))
     y += 68 + GAP
-    parts.append(heatmap(MARGIN, y, inner, 176, days, today))
-    y += 176 + GAP
+    parts.append(heatmap(MARGIN, y, inner, 158, days, today))
+    y += 158 + GAP
+    badges = badge_cells(user)
+    if badges:
+        parts.append(badges_panel(MARGIN, y, inner, badges_height(badges), badges))
+        y += badges_height(badges) + GAP
     parts.append(languages_panel(MARGIN, y, half, 336, user["languageProblemCount"]))
     parts.append(topics_panel(right, y, half, 336, user["tagProblemCounts"]))
     y += 336 + GAP
-    parts.append(recent_panel(MARGIN, y, half, 222, data.get("recentAcSubmissionList") or []))
-    parts.append(badges_panel(right, y, half, 222, user.get("badges") or []))
-    y += 222
+    parts.append(recent_panel(MARGIN, y, inner, 258, data.get("recentAcSubmissionList") or []))
+    y += 258
     height = y + 42
 
     name = user["username"]
