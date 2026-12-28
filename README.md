@@ -23,6 +23,19 @@ I'm a **full-stack software engineer** and a **computer science student at [1337
 - **How I work:** clean architecture, maintainable code and a great developer experience
 - **Learning now:** systems programming, microservices, DevOps and software design
 
+## Projects
+
+<!-- projects:start, written by scripts/project_cards.py -->
+<p align="center">
+  <a href="https://github.com/MedDarify/gloam"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-gloam-light.svg" /><img src="assets/project-gloam.svg" width="390" alt="Gloam. Chat with your files, write, draw and answer mail. Letters an agent writes wait for your yes. Built with Next.js, NestJS, TypeORM, PostgreSQL, Jenkins, Docker." /></picture></a>
+  <a href="https://github.com/MedDarify/waybill"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-waybill-light.svg" /><img src="assets/project-waybill.svg" width="390" alt="Waybill. Finds the load that will be late, and agents propose what to do. Six Go services over RabbitMQ. Built with Next.js, Go, Gin, RabbitMQ, PostgreSQL, Three.js." /></picture></a>
+  <a href="https://github.com/MedDarify/suture"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-suture-light.svg" /><img src="assets/project-suture.svg" width="390" alt="Suture. Tells a group of clinics what needs a decision today. Six Spring Boot services over gRPC. Built with Next.js, Java, Spring Boot, gRPC, PostgreSQL, Three.js." /></picture></a>
+  <a href="https://github.com/MedDarify/Kerf"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-kerf-light.svg" /><img src="assets/project-kerf.svg" width="390" alt="Kerf. Runs a machine shop, from the quote to the paid invoice. Six NestJS services over gRPC. Built with Next.js, NestJS, gRPC, TypeORM, PostgreSQL, Three.js." /></picture></a>
+  <a href="https://github.com/MedDarify/Wardline"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-wardline-light.svg" /><img src="assets/project-wardline.svg" width="390" alt="Wardline. Shows beds, visits, lab orders and claims of a hospital network as they are right now. Built with Next.js, NestJS, TypeORM, PostgreSQL, Jenkins, Docker." /></picture></a>
+  <a href="https://github.com/MedDarify/CounterSign"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-countersign-light.svg" /><img src="assets/project-countersign.svg" width="390" alt="Countersign. Five agents watch stock, prices and refunds. What passes your limits comes to you to sign. Built with Next.js, Rust, Axum, SeaORM, PostgreSQL, Docker." /></picture></a>
+</p>
+<!-- projects:end -->
+
 ## LeetCode
 
 <p align="center">
@@ -59,10 +72,10 @@ I'm a **full-stack software engineer** and a **computer science student at [1337
 <summary>Tech stack as text</summary>
 
 - **Languages:** TypeScript, JavaScript, Java, Go, Rust, Python, C, C++, Swift, Bash, HTML5, CSS3
-- **Frontend:** React, Next.js, Redux, React Query, React Hook Form, React Router, Tailwind CSS, shadcn/ui, daisyUI, Sass, Chart.js
+- **Frontend:** React, Next.js, Redux, React Query, React Hook Form, React Router, Tailwind CSS, shadcn/ui, daisyUI, Sass, Chart.js, Three.js
 - **Backend:** NestJS, Node.js, Spring Boot, Gin, Axum, FastAPI, GraphQL, gRPC, REST, Socket.io, JWT, Apache Kafka, RabbitMQ, Microservices
-- **Data:** PostgreSQL, MariaDB, Prisma
-- **DevOps:** Docker, Docker Compose, Kubernetes, Nginx, Git, GitHub, npm
+- **Data:** PostgreSQL, MariaDB, Prisma, TypeORM, SeaORM, Hibernate
+- **DevOps:** Docker, Docker Compose, Kubernetes, Nginx, Git, GitHub, npm, Jenkins, SonarQube, Jaeger
 
 </details>
 <!-- stack:end -->

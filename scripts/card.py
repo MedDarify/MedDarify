@@ -52,6 +52,9 @@ LOGOS = {
     "REST": ("rest", "#475569", "#ffffff"), "Socket.io": ("socketdotio", "#111111", "#ffffff"), "JWT": ("jsonwebtokens", "#111111", "#ffffff"),
     "Apache Kafka": ("apachekafka", "#231f20", "#ffffff"), "RabbitMQ": ("rabbitmq", "#ff6600", "#ffffff"),
     "Microservices": ("microservices", "#5b5bd6", "#ffffff"), "PostgreSQL": ("postgresql", "#336791", "#ffffff"),
+    "Three.js": ("threedotjs", "#111111", "#ffffff"), "TypeORM": ("typeorm", "#fe0803", "#ffffff"), "Hibernate": ("hibernate", "#59666c", "#bcae79"),
+    "SeaORM": ("seaorm", "#0b3b5c", "#7fd1f0"), "Jenkins": ("jenkins", "#d24939", "#ffffff"), "SonarQube": ("sonarqube", "#126ed3", "#ffffff"),
+    "Jaeger": ("jaeger", "#3f8c9b", "#ffffff"),
     "MariaDB": ("mariadb", "#1f5f75", "#ffffff"), "Prisma": ("prisma", "#2d3748", "#ffffff"), "Docker": ("docker", "#2496ed", "#ffffff"),
     "Docker Compose": ("docker", "#1d4fd7", "#ffffff"), "Kubernetes": ("kubernetes", "#326ce5", "#ffffff"), "Nginx": ("nginx", "#009639", "#ffffff"),
     "Git": ("git", "#f05033", "#ffffff"), "GitHub": ("github", "#24292f", "#ffffff"), "npm": ("npm", None, "#cb3837", "#ffffff"),
@@ -60,6 +63,7 @@ LOGOS = {
 DRAWN = {
     "grpc": "M2 8h17m-5-5 5 5-5 5M22 16H5m5-5-5 5 5 5",
     "rest": "M8 3H6a2 2 0 0 0-2 2v4a3 3 0 0 1-2 3 3 3 0 0 1 2 3v4a2 2 0 0 0 2 2h2M16 3h2a2 2 0 0 1 2 2v4a3 3 0 0 0 2 3 3 3 0 0 0-2 3v4a2 2 0 0 1-2 2h-2M9 12h.01M15 12h.01",
+    "seaorm": "M2 8c3.300-3 6.700-3 10 0s6.700 3 10 0M2 13c3.300-3 6.700-3 10 0s6.700 3 10 0M2 18c3.300-3 6.700-3 10 0s6.700 3 10 0",
     "microservices": "M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4",
 }
 MOTION = {"react": "spin", "kubernetes": "spin", "rust": "spin", "docker": "bob"}
@@ -100,15 +104,15 @@ def save(name, drawing):
     print(f"wrote assets/{name}.svg and assets/{name}-light.svg")
 
 
-def document(height, title, about, body):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" role="img" aria-labelledby="t d">
+def document(height, title, about, body, width=WIDTH):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t d">
 <title id="t">{escape(title)}</title>
 <desc id="d">{escape(about)}</desc>
 <style>
 {STYLE}
 </style>
 {DEFS}
-<rect x=".5" y=".5" width="{WIDTH - 1}" height="{height - 1}" rx="16" fill="{BACKGROUND}" stroke="{BORDER}"/>
+<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="16" fill="{BACKGROUND}" stroke="{BORDER}"/>
 {body}
 </svg>
 """

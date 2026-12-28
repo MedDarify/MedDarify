@@ -17,11 +17,12 @@ START, END = "<!-- stack:start, written by scripts/stack_card.py -->", "<!-- sta
 STACK = {
     "Languages": ["TypeScript", "JavaScript", "Java", "Go", "Rust", "Python", "C", "C++", "Swift", "Bash", "HTML5", "CSS3"],
     "Frontend": ["React", "Next.js", "Redux", "React Query", "React Hook Form", "React Router", "Tailwind CSS",
-                 "shadcn/ui", "daisyUI", "Sass", "Chart.js"],
+                 "shadcn/ui", "daisyUI", "Sass", "Chart.js", "Three.js"],
     "Backend": ["NestJS", "Node.js", "Spring Boot", "Gin", "Axum", "FastAPI", "GraphQL", "gRPC", "REST", "Socket.io",
                 "JWT", "Apache Kafka", "RabbitMQ", "Microservices"],
-    "Data": ["PostgreSQL", "MariaDB", "Prisma"],
-    "DevOps": ["Docker", "Docker Compose", "Kubernetes", "Nginx", "Git", "GitHub", "npm"],
+    "Data": ["PostgreSQL", "MariaDB", "Prisma", "TypeORM", "SeaORM", "Hibernate"],
+    "DevOps": ["Docker", "Docker Compose", "Kubernetes", "Nginx", "Git", "GitHub", "npm",
+               "Jenkins", "SonarQube", "Jaeger"],
 }
 # Panels per line, each with its number of columns.
 LAYOUT = [[("Languages", 4), ("Frontend", 4)], [("Backend", 7)], [("Data", 3), ("DevOps", 7)]]
