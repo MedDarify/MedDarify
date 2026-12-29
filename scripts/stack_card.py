@@ -5,11 +5,11 @@ Standard library only.
     python3 scripts/stack_card.py
 
 To add or remove a technology, edit STACK and run it again. Its logo and colors come from
-LOGOS in card.py; a name that is not there gets a tile with its first two letters.
+logos.json; a name that is not there gets a coin with its first two letters.
 """
 import sys
 
-from card import ASSETS, GAP, MARGIN, WIDTH, document, load_logos, logo_grid, panel, save, stagger
+from card import ASSETS, GAP, MARGIN, WIDTH, document, logo_grid, panel, save, stagger
 
 README = ASSETS.parent / "README.md"
 START, END = "<!-- stack:start, written by scripts/stack_card.py -->", "<!-- stack:end -->"
@@ -26,7 +26,7 @@ STACK = {
 }
 # Panels per line, each with its number of columns.
 LAYOUT = [[("Languages", 4), ("Frontend", 4)], [("Backend", 7)], [("Data", 3), ("DevOps", 7)]]
-ROW = 94
+ROW = 98
 
 
 def draw():
@@ -34,16 +34,18 @@ def draw():
     for line in LAYOUT:
         room = WIDTH - 2 * MARGIN - GAP * (len(line) - 1)
         pitch = (room - 20 * len(line)) / sum(columns for _, columns in line)
-        h = 46 + ROW * max(-(-len(STACK[title]) // columns) for title, columns in line)
+        h = 54 + ROW * max(-(-len(STACK[title]) // columns) for title, columns in line)
         x = MARGIN
         for title, columns in line:
             w = round(pitch * columns + 20, 1)
             parts.append(panel(round(x, 1), y, w, h, title)
-                         + logo_grid(x, y + 42, w, columns, [(name, None) for name in STACK[title]], ROW))
+                         + logo_grid(x, y + 50, w, columns, [(name, None) for name in STACK[title]], ROW))
             x += w + GAP
         y += h + GAP
     about = "; ".join(f"{title}: {', '.join(names)}" for title, names in STACK.items())
-    return document(y - GAP + MARGIN, "Tech stack", about, stagger(parts))
+    height = y - GAP + MARGIN
+    paper = f'<rect x=".5" y=".5" width="{WIDTH - 1}" height="{height - 1}" rx="25.5" fill="@paper@" stroke="@line@"/>'
+    return document(height, "Tech stack", about, paper + stagger(parts))
 
 
 def readme_block():
@@ -69,7 +71,6 @@ def main():
     content = README.read_text(encoding="utf-8")
     if START not in content or END not in content:
         sys.exit(f"README.md needs the lines {START} and {END} around the tech stack.")
-    load_logos([name for names in STACK.values() for name in names])
     save("stack", draw())
     before, rest = content.split(START, 1)
     README.write_text(before + readme_block() + rest.split(END, 1)[1], encoding="utf-8")

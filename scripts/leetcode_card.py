@@ -22,8 +22,8 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urljoin
 
-from card import ACCENT, GAP, GREEN, MARGIN, MUTED, PANEL, SOFT, STRIPE, TEXT, TRACK, WIDTH
-from card import bar, chips, frame, panel, save, shorten, text, text_width, tiles
+from card import ACCENT, BAND, GAP, GREEN, MARGIN, MUTED, PANEL, SOFT, STRIPE, TEXT, TRACK, WIDTH
+from card import bar, chips, frame, panel, save, shorten, text, text_width, tiles, title
 
 QUERY = """
 query card($user: String!) {
@@ -146,16 +146,16 @@ def solved_panel(x, y, w, h, user, totals):
         if solved[level]:
             out += arc(length * min(1, solved[level] / max(1, totals[level])), color, 1)
         start += length + gap
-    out += text(cx, cy + 5, f'{solved["All"]:,}', 27, TEXT, 700, "middle")
-    out += text(cx, cy + 24, f'of {totals["All"]:,}', 12, MUTED, anchor="middle")
+    out += title(cx, cy + 6, f'{solved["All"]:,}', 30, TEXT, "middle")
+    out += text(cx, cy + 25, f'of {totals["All"]:,}', 13, MUTED, anchor="middle")
     left, wide = x + 156, w - 156 - 14
     for index, (level, color) in enumerate(LEVELS.items()):
         top = y + 40 + index * 47
-        out += f'<rect x="{left}" y="{top}" width="{wide}" height="41" rx="8" fill="{TRACK}"/>'
-        out += text(left + 12, top + 25.5, level, 13, color, 600)
-        out += text(left + 70, top + 25.5, f"{solved[level]:,}/{totals[level]:,}", 13, TEXT, 600)
+        out += f'<rect x="{left}" y="{top}" width="{wide}" height="41" rx="12" fill="{TRACK}"/>'
+        out += text(left + 14, top + 25.5, level, 14, color, 600)
+        out += text(left + 76, top + 25.5, f"{solved[level]:,}", 14, TEXT, 600)
         if beats.get(level):
-            out += text(left + wide - 10, top + 25.5, f"beats {beats[level]:.1f}%", 11, SOFT, anchor="end")
+            out += text(left + wide - 14, top + 25.5, f"beats {beats[level]:.1f}%", 13, SOFT, anchor="end")
     return out
 
 
@@ -163,18 +163,18 @@ def contest_panel(x, y, w, h, ranking, history):
     out = panel(x, y, w, h, "Contest rating")
     if not ranking:
         return out + text(x + w / 2, y + h / 2 + 8, "No contests yet", 13, MUTED, anchor="middle")
-    out += text(x + 18, y + 68, f'{round(ranking["rating"]):,}', 34, TEXT, 700)
+    out += title(x + 19, y + 72, f'{round(ranking["rating"]):,}', 40)
     badge = (ranking.get("badge") or {}).get("name")
     line = ([badge] if badge else []) + [f'Top {ranking["topPercentage"]:g}%']
-    out += text(x + w - 18, y + 52, " · ".join(line), 14, TEXT, 600, "end")
-    out += text(x + w - 18, y + 70, f'#{ranking["globalRanking"]:,} of {ranking["totalParticipants"]:,}', 12, MUTED, anchor="end")
+    out += text(x + w - 20, y + 54, ", ".join(line), 15, TEXT, 600, "end")
+    out += text(x + w - 20, y + 73, f'#{ranking["globalRanking"]:,} of {ranking["totalParticipants"]:,}', 13, MUTED, anchor="end")
 
     points = [p for p in history or [] if p["attended"]]
     count = ranking["attendedContestsCount"]
-    out += text(x + w - 18, y + 27, f'{count} contest{"" if count == 1 else "s"}', 12, MUTED, anchor="end")
+    out += text(x + w - 20, y + 30, f'{count} contest{"" if count == 1 else "s"}', 13, MUTED, anchor="end")
     if len(points) < 2:
         return out
-    left, right, top, bottom = x + 52, x + w - 26, y + 94, y + h - 30
+    left, right, top, bottom = x + 56, x + w - 26, y + 98, y + h - 32
     ratings = [p["rating"] for p in points]
     low, high = math.floor(min(ratings) / 100) * 100, math.ceil(max(ratings) / 100) * 100
     high = max(high, low + 100)
@@ -185,7 +185,7 @@ def contest_panel(x, y, w, h, ranking, history):
         out += f'<path d="M{left} {py(value):.1f}H{right}" stroke="{TRACK}"/>'
         out += text(left - 8, py(value) + 4, f"{value:,.0f}", 11, MUTED, anchor="end")
     path = " ".join(f'{"L" if i else "M"}{px(p):.1f} {py(p["rating"]):.1f}' for i, p in enumerate(points))
-    out += f'<path d="{path}" fill="none" stroke="{ACCENT}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+    out += f'<path d="{path}" fill="none" class="draw" pathLength="1" stroke="{ACCENT}" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/>'
     for p in points:
         out += f'<circle cx="{px(p):.1f}" cy="{py(p["rating"]):.1f}" r="4" fill="{ACCENT}" stroke="{PANEL}" stroke-width="2"/>'
     month = lambda seconds: dt.datetime.fromtimestamp(seconds, dt.timezone.utc).strftime("%b %Y")
@@ -213,51 +213,51 @@ def heatmap(x, y, w, h, days, today):
         months[-1][2] = column
         cells.append((column, weekday, days.get(day, 0)))
     pitch = (w - 36 + 2.5) / (column + 1)
-    size, top = pitch - 2.5, y + 44
+    size, top = pitch - 2.5, y + 48
     for column, weekday, n in cells:
         level = 0 if not n else 1 if n < 3 else 2 if n < 8 else 3 if n < 20 else 4
         out += (f'<rect x="{x + 18 + column * pitch:.1f}" y="{top + weekday * pitch:.1f}" width="{size:.1f}" '
-                f'height="{size:.1f}" rx="2" fill="{HEAT[level]}"/>')
+                f'height="{size:.1f}" rx="2.500" fill="{HEAT[level]}"/>')
     for name, start, end in months:
         if end - start >= 2:  # too narrow for a label otherwise
-            out += text(x + 18 + ((start + end) * pitch + size) / 2, top + 7 * pitch + 14, name, 11, MUTED, anchor="middle")
+            out += text(x + 18 + ((start + end) * pitch + size) / 2, top + 7 * pitch + 15, name, 12, MUTED, anchor="middle")
     return out
 
 
 def languages_panel(x, y, w, h, rows):
     rows = sorted(rows, key=lambda r: -r["problemsSolved"])
     out = panel(x, y, w, h, "Languages", "problems solved")
-    shown, most = rows[:11], max([r["problemsSolved"] for r in rows] or [1])
+    shown, most = rows[:10], max([r["problemsSolved"] for r in rows] or [1])
     for index, row in enumerate(shown):
-        top = y + 57 + index * 25
-        out += text(x + 18, top, row["languageName"], 13)
-        out += bar(x + 108, top - 7, w - 108 - 62, row["problemsSolved"] / most, ACCENT)
-        out += text(x + w - 18, top, f'{row["problemsSolved"]:,}', 12, SOFT, anchor="end")
-    rest = " · ".join(f'{r["languageName"]} {r["problemsSolved"]}' for r in rows[11:])
-    return out + text(x + 18, y + h - 17, shorten(rest, 12, w - 36), 12, MUTED)
+        top = y + 62 + index * 26
+        out += text(x + 20, top, row["languageName"], 14, TEXT, 500)
+        out += bar(x + 118, top - 8, w - 118 - 60, row["problemsSolved"] / most, ACCENT)
+        out += text(x + w - 20, top, f'{row["problemsSolved"]:,}', 13, SOFT, 500, "end")
+    rest = ", ".join(f'{r["languageName"]} {r["problemsSolved"]}' for r in rows[10:])
+    return out + text(x + 20, y + h - 16, shorten(rest, 13, w - 40), 13, MUTED)
 
 
 def topics_panel(x, y, w, h, groups):
     out = panel(x, y, w, h, "Topics", "problems solved")
     for index, name in enumerate(("fundamental", "intermediate", "advanced")):
-        top = y + 53 + index * 92
+        top = y + 58 + index * 97
         tags = sorted(groups[name], key=lambda t: -t["problemsSolved"])
-        out += text(x + 18, top, name.capitalize(), 12, MUTED)
-        out += chips(x + 18, top + 8, w - 36, [(t["tagName"], t["problemsSolved"]) for t in tags], 2)[0]
+        out += text(x + 20, top, name.capitalize(), 13, MUTED)
+        out += chips(x + 20, top + 9, w - 40, [(t["tagName"], t["problemsSolved"]) for t in tags], 2)[0]
     return out
 
 
 def recent_panel(x, y, w, h, rows):
     out = panel(x, y, w, h, "Recently solved")
     for index, row in enumerate(rows[:6]):
-        top = y + 42 + index * 34
+        top = y + 46 + index * 35
         when = dt.datetime.fromtimestamp(int(row["timestamp"]), dt.timezone.utc).strftime("%b %-d")
         if index % 2 == 0:
-            out += f'<rect x="{x + 10}" y="{top}" width="{w - 20}" height="34" rx="6" fill="{STRIPE}"/>'
-        out += f'<path d="M{x + 22} {top + 17.5}l4 4 7.500-8.500" fill="none" stroke="{GREEN}" stroke-width="2"/>'
-        out += text(x + 44, top + 21.5, shorten(row["title"], 14, w - 290), 14, TEXT, 500)
-        out += text(x + w - 100, top + 21.5, LANGUAGES.get(row["lang"], row["lang"]), 12, SOFT, anchor="end")
-        out += text(x + w - 24, top + 21.5, when, 12, MUTED, anchor="end")
+            out += f'<rect x="{x + 10}" y="{top}" width="{w - 20}" height="35" rx="10" fill="{STRIPE}"/>'
+        out += f'<path d="M{x + 22} {top + 18}l4 4 7.500-8.500" fill="none" stroke="{GREEN}" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>'
+        out += text(x + 46, top + 22.5, shorten(row["title"], 15, w - 290), 15, TEXT, 500)
+        out += text(x + w - 100, top + 22.5, LANGUAGES.get(row["lang"], row["lang"]), 13, SOFT, anchor="end")
+        out += text(x + w - 26, top + 22.5, when, 13, MUTED, anchor="end")
     return out
 
 
@@ -269,7 +269,7 @@ def badge_label(badge):
     words, lines = name.split(), [""]
     for word in words:
         joined = f"{lines[-1]} {word}".strip()
-        if lines[-1] and text_width(joined, 12) > 100:
+        if lines[-1] and text_width(joined, 13) > 106:
             lines.append(word)
         else:
             lines[-1] = joined
@@ -296,7 +296,7 @@ def badge_cells(user):
 
 
 def badges_height(cells):
-    return 50 + 112 * math.ceil(len(cells) / BADGE_COLUMNS)
+    return 54 + 114 * math.ceil(len(cells) / BADGE_COLUMNS)
 
 
 def badges_panel(x, y, w, h, cells):
@@ -305,7 +305,7 @@ def badges_panel(x, y, w, h, cells):
     pitch, size = (w - 20) / BADGE_COLUMNS, 68
     for index, (art, label, got) in enumerate(cells):
         cx = x + 10 + pitch * (index % BADGE_COLUMNS + 0.5)
-        top = y + 42 + 112 * (index // BADGE_COLUMNS)
+        top = y + 46 + 114 * (index // BADGE_COLUMNS)
         fade = "" if got else ' opacity=".4"'
         if art:
             out += f'<image x="{cx - size / 2:.1f}" y="{top}" width="{size}" height="{size}" href="{art}"{fade}/>'
@@ -313,7 +313,7 @@ def badges_panel(x, y, w, h, cells):
             out += (f'<g{fade}><circle cx="{cx:.1f}" cy="{top + 34}" r="27" fill="{TRACK}" stroke="{ACCENT}" stroke-width="4"/>'
                     f'<path d="M{cx - 11:.1f} {top + 34}l8 8 14-16" fill="none" stroke="{ACCENT}" stroke-width="4"/></g>')
         for line, value in enumerate(label):
-            out += text(cx, top + size + 15 + line * 15, value, 12, TEXT if got else MUTED, anchor="middle")
+            out += text(cx, top + size + 16 + line * 15, value, 13, TEXT if got else MUTED, 500, "middle")
     return out
 
 
@@ -327,29 +327,29 @@ def draw(data, today):
     inner = WIDTH - 2 * MARGIN
     half = (inner - GAP) // 2
     right = MARGIN + half + GAP
-    parts, y = [], 84
+    parts, y = [], BAND + 20
 
-    parts.append(solved_panel(MARGIN, y, half, 190, user, totals))
-    parts.append(contest_panel(right, y, half, 190, data.get("userContestRanking"), data.get("userContestRankingHistory")))
-    y += 190 + GAP
-    parts.append(tiles(MARGIN, y, inner, 68, [
+    parts.append(solved_panel(MARGIN, y, half, 196, user, totals))
+    parts.append(contest_panel(right, y, half, 196, data.get("userContestRanking"), data.get("userContestRankingHistory")))
+    y += 196 + GAP
+    parts.append(tiles(MARGIN, y, inner, 76, [
         (f"{streak(days, today)} days", "Current streak"),
         (f'{calendar.get("totalActiveDays") or 0}', "Active days, last 12 months"),
         (f"{100 * accepted / max(1, submitted):.1f}%", "Acceptance rate"),
         (f"{submitted:,}", "Total submissions"),
     ]))
-    y += 68 + GAP
-    parts.append(heatmap(MARGIN, y, inner, 158, days, today))
-    y += 158 + GAP
+    y += 76 + GAP
+    parts.append(heatmap(MARGIN, y, inner, 166, days, today))
+    y += 166 + GAP
     badges = badge_cells(user)
     if badges:
         parts.append(badges_panel(MARGIN, y, inner, badges_height(badges), badges))
         y += badges_height(badges) + GAP
-    parts.append(languages_panel(MARGIN, y, half, 336, user["languageProblemCount"]))
-    parts.append(topics_panel(right, y, half, 336, user["tagProblemCounts"]))
-    y += 336 + GAP
-    parts.append(recent_panel(MARGIN, y, inner, 258, data.get("recentAcSubmissionList") or []))
-    y += 258
+    parts.append(languages_panel(MARGIN, y, half, 350, user["languageProblemCount"]))
+    parts.append(topics_panel(right, y, half, 350, user["tagProblemCounts"]))
+    y += 350 + GAP
+    parts.append(recent_panel(MARGIN, y, inner, 268, data.get("recentAcSubmissionList") or []))
+    y += 268
     solved = by_level(user["submitStats"]["acSubmissionNum"], "count")["All"]
     return frame("LeetCode", user["username"], user["profile"]["ranking"], y, parts, today,
                  f"{solved:,} problems solved, global rank {user['profile']['ranking']:,}.")

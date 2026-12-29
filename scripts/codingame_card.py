@@ -13,11 +13,9 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-from card import (GAP, MARGIN, MUTED, PANEL, SOFT, TEXT, TRACK, WIDTH, bar, frame, load_logos,
-                  logo_grid, panel, save, shorten, split_label, text, text_width, tiles)
+from card import (ACCENT, BAND, GAP, MARGIN, MUTED, PANEL, SOFT, TEXT, TRACK, WIDTH, bar, frame, logo_grid, panel, save, shorten, split_label, text, text_width, tiles)
 
 HANDLE = "deb176db7a12aa18278841e98d31ade99073884"
-YELLOW = "@yellow@"
 TIERS = {  # light, middle and dark of each metal
     "PLATINUM": ("#f2fbff", "#9fc6dd", "#5b87a3"), "GOLD": ("#fff0b0", "#f2bb13", "#a87400"),
     "SILVER": ("#ffffff", "#b9bec6", "#7a818c"), "BRONZE": ("#f3c7a0", "#c98350", "#7d4a26"),
@@ -25,7 +23,7 @@ TIERS = {  # light, middle and dark of each metal
 HEXAGON = "M0-37 32-18.500V18.500L0 37-32 18.500V-18.500Z"
 MODES = [("Multiplayer", "codingamePointsMultiTraining"), ("Optimization", "codingamePointsOptim"),
          ("Contests", "codingamePointsContests"), ("Code golf", "codingamePointsCodegolf")]
-COLUMNS, SHOWN, ROW = 7, 14, 124
+COLUMNS, SHOWN, ROW = 7, 14, 126
 
 
 # ------------------------------------------------------------------ data
@@ -64,7 +62,7 @@ def rank_panel(x, y, w, h, history):
     points = history[::max(1, len(history) // 120)]
     if points[-1] is not history[-1]:
         points.append(history[-1])
-    left, right, top, bottom = x + 72, x + w - 26, y + 52, y + h - 32
+    left, right, top, bottom = x + 80, x + w - 26, y + 56, y + h - 34
     first, last = points[0]["date"], points[-1]["date"]
     worst = -(-max(p["rank"] for p in points) // 10000) * 10000
     px = lambda p: left + (right - left) * (p["date"] - first) / max(1, last - first)
@@ -73,11 +71,11 @@ def rank_panel(x, y, w, h, history):
         out += f'<path d="M{left} {py(rank):.1f}H{right}" stroke="{TRACK}"/>'
         out += text(left - 8, py(rank) + 4, f"#{rank:,}", 11, MUTED, anchor="end")
     line = " ".join(f'{"L" if i else "M"}{px(p):.1f} {py(p["rank"]):.1f}' for i, p in enumerate(points))
-    out += (f'<linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{YELLOW}" stop-opacity=".35"/>'
-            f'<stop offset="1" stop-color="{YELLOW}" stop-opacity="0"/></linearGradient>'
+    out += (f'<linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACCENT}" stop-opacity=".35"/>'
+            f'<stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient>'
             f'<path class="late" d="{line}V{bottom}H{left}Z" fill="url(#under)"/>')
-    out += f'<path d="{line}" fill="none" stroke="{YELLOW}" stroke-width="2" stroke-linejoin="round" class="draw" pathLength="1"/>'
-    out += f'<circle class="late" cx="{px(points[-1]):.1f}" cy="{py(points[-1]["rank"]):.1f}" r="4" fill="{YELLOW}" stroke="{PANEL}" stroke-width="2"/>'
+    out += f'<path d="{line}" fill="none" stroke="{ACCENT}" stroke-width="2" stroke-linejoin="round" class="draw" pathLength="1"/>'
+    out += f'<circle class="late" cx="{px(points[-1]):.1f}" cy="{py(points[-1]["rank"]):.1f}" r="4" fill="{ACCENT}" stroke="{PANEL}" stroke-width="2"/>'
     month = lambda ms: dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).strftime("%b %Y")
     out += text(left, y + h - 12, month(first), 11, MUTED)
     return out + text(right, y + h - 12, month(last), 11, MUTED, anchor="end")
@@ -87,10 +85,10 @@ def points_panel(x, y, w, h, ranking):
     out = panel(x, y, w, h, "Points by mode", f'{ranking["codingamePointsTotal"]:,} in total')
     most = max(1, *(ranking[key] for _, key in MODES))
     for index, (name, key) in enumerate(MODES):
-        top = y + 64 + index * 32
-        out += text(x + 18, top, name, 13)
-        out += bar(x + 112, top - 7, w - 112 - 68, ranking[key] / most, YELLOW)
-        out += text(x + w - 18, top, f"{ranking[key]:,}", 12, SOFT, anchor="end")
+        top = y + 70 + index * 33
+        out += text(x + 20, top, name, 14, TEXT, 500)
+        out += bar(x + 122, top - 8, w - 122 - 72, ranking[key] / most, ACCENT)
+        out += text(x + w - 20, top, f"{ranking[key]:,}", 13, SOFT, 500, "end")
     return out
 
 
@@ -98,7 +96,7 @@ def level_ring(x, y, share):
     """How far the current level is done, drawn at the right end of the level tile."""
     around = 2 * math.pi * 17
     return (f'<circle cx="{x}" cy="{y}" r="17" fill="none" stroke="{TRACK}" stroke-width="5"/>'
-            f'<circle cx="{x}" cy="{y}" r="17" fill="none" stroke="{YELLOW}" stroke-width="5" stroke-linecap="round" '
+            f'<circle cx="{x}" cy="{y}" r="17" fill="none" stroke="{ACCENT}" stroke-width="5" stroke-linecap="round" '
             f'stroke-dasharray="{around * share:.1f} {around:.1f}" transform="rotate(-90 {x} {y})"/>')
 
 
@@ -126,20 +124,20 @@ def achievements_panel(x, y, w, h, earned, best, icons):
     for tier, (light, middle, dark) in TIERS.items():
         out += (f'<linearGradient id="{tier}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{light}"/>'
                 f'<stop offset=".45" stop-color="{middle}"/><stop offset="1" stop-color="{dark}"/></linearGradient>')
-    right = x + w - 18
+    right = x + w - 20
     for tier in reversed(TIERS):
         label = f'{sum(a["level"] == tier for a in earned)} {tier.lower()}'
-        out += text(right, y + 27, label, 12, SOFT, anchor="end")
-        right -= text_width(label, 12) + 14
-        out += f'<path transform="translate({right + 4:.1f} {y + 23}) scale(.17)" d="{HEXAGON}" fill="{TIERS[tier][1]}"/>'
+        out += text(right, y + 30, label, 13, SOFT, anchor="end")
+        right -= text_width(label, 13) + 14
+        out += f'<path transform="translate({right + 4:.1f} {y + 25.5}) scale(.17)" d="{HEXAGON}" fill="{TIERS[tier][1]}"/>'
         right -= 14
     pitch = (w - 20) / COLUMNS
     for index, (achievement, icon) in enumerate(zip(best, icons)):
         column, line = index % COLUMNS, index // COLUMNS
-        cx, cy = x + 10 + pitch * (column + 0.5), y + 86 + ROW * line
+        cx, cy = x + 10 + pitch * (column + 0.5), y + 92 + ROW * line
         out += medal(cx, cy, achievement["level"], icon, 300 + 70 * column + 140 * line)
         for row, value in enumerate(split_label(achievement["title"].replace(" - Episode ", " "), pitch - 14)):
-            out += text(cx, cy + 56 + row * 15, shorten(value, 12, pitch - 6), 12, TEXT, 500, "middle")
+            out += text(cx, cy + 56 + row * 15, shorten(value, 13, pitch - 4), 13, TEXT, 500, "middle")
     return out
 
 
@@ -149,11 +147,11 @@ def draw(stats, achievements, languages, clash, icons_for, today):
                     key=lambda a: (list(TIERS).index(a["level"]), -a["weight"]))
     inner = WIDTH - 2 * MARGIN
     half = (inner - GAP) // 2
-    parts, y = [], 84
+    parts, y = [], BAND + 20
 
     level = player["level"]
     following = next((t for t in stats.get("xpThresholds") or [] if t["level"] == level + 1), None)
-    numbers = [(f"Level {level}", f'{following["cumulativeXp"] - player["xp"]:,} XP to level {level + 1}' if following else "Level"),
+    numbers = [(f"Level {level}", f'{following["cumulativeXp"] - player["xp"]:,} XP to {level + 1}' if following else "Level"),
                (f'{player["xp"]:,}', "Experience points"),
                (f'{len(earned)}', f"Achievements, of {len(achievements)}")]
     current = next((t for t in stats.get("xpThresholds") or [] if t["level"] == level), None)
@@ -163,24 +161,23 @@ def draw(stats, achievements, languages, clash, icons_for, today):
     if current and following:
         width = (inner - GAP * (len(numbers) - 1)) / len(numbers)
         need = following["cumulativeXp"] - current["cumulativeXp"]
-        ring = level_ring(round(MARGIN + width - 32, 1), y + 34, min(1, max(0, (player["xp"] - current["cumulativeXp"]) / need)))
-    parts.append(tiles(MARGIN, y, inner, 68, numbers) + ring)
-    y += 68 + GAP
-    parts.append(rank_panel(MARGIN, y, half, 190, ranking.get("rankHistory") or []))
-    parts.append(points_panel(MARGIN + half + GAP, y, half, 190, ranking))
-    y += 190 + GAP
+        ring = level_ring(round(MARGIN + width - 34, 1), y + 32, min(1, max(0, (player["xp"] - current["cumulativeXp"]) / need)))
+    parts.append(tiles(MARGIN, y, inner, 76, numbers) + ring)
+    y += 76 + GAP
+    parts.append(rank_panel(MARGIN, y, half, 200, ranking.get("rankHistory") or []))
+    parts.append(points_panel(MARGIN + half + GAP, y, half, 200, ranking))
+    y += 200 + GAP
     best = best_of(earned)
     if best:
-        h = 54 + ROW * -(-len(best) // COLUMNS)
+        h = 58 + ROW * -(-len(best) // COLUMNS)
         parts.append(achievements_panel(MARGIN, y, inner, h, earned, best, icons_for(best)))
         y += h + GAP
     rows = sorted(languages, key=lambda r: (-r["puzzleCount"], r["languageName"]))
     if rows:
         items = [(r["languageName"], f'{r["puzzleCount"]} puzzle{"" if r["puzzleCount"] == 1 else "s"}') for r in rows]
-        load_logos([name for name, _ in items])
-        h = 48 + 92 * -(-len(items) // COLUMNS)
+        h = 54 + 96 * -(-len(items) // COLUMNS)
         parts.append(panel(MARGIN, y, inner, h, "Languages")
-                     + logo_grid(MARGIN, y + 42, inner, min(COLUMNS, len(items)), items, 92))
+                     + logo_grid(MARGIN, y + 48, inner, min(COLUMNS, len(items)), items, 96))
         y += h + GAP
     return frame("CodinGame", player["pseudo"], player["rank"], y - GAP, parts, today,
                  f'Level {level}, global rank {player["rank"]:,}, {len(earned)} achievements.')
