@@ -16,8 +16,11 @@ README = ASSETS.parent / "README.md"
 START, END = "<!-- projects:start, written by scripts/project_cards.py -->", "<!-- projects:end -->"
 GITHUB = "https://github.com/MedDarify/"
 
-# file name, title, repository, kind, what it does, main tools. The newest project comes first.
+# file name, title, repository or a folder in one, kind, what it does, main tools. The newest project comes first.
 PROJECTS = [
+    ("porchlight", "Porchlight", "Rust/tree/main/porchlight", "AI team for a shop",
+     "Picks up the phone, answers chats and books visits, also at night. Four NestJS services over Kafka.",
+     ["Next.js", "NestJS", "Apache Kafka", "PostgreSQL", "Three.js", "Docker"]),
     ("gloam", "Gloam", "gloam", "AI workspace",
      "Chat with your files, write, draw and answer mail. Letters an agent writes wait for your yes.",
      ["Next.js", "NestJS", "TypeORM", "PostgreSQL", "Jenkins", "Docker"]),
