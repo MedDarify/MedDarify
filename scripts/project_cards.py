@@ -4,7 +4,8 @@
 
     python3 scripts/project_cards.py
 
-The first project gets a wide card. To add a project, add it to PROJECTS and put three files in
+The first project gets a wide card, and the second one too when a small card would be left alone in
+the last row. To add a project, add it to PROJECTS and put three files in
 assets/projects: a logo <name>-logo.svg, and a screenshot of 780 pixels wide, <name>-dark.webp and
 <name>-light.webp, or only <name>.webp when there is one theme.
 """
@@ -18,6 +19,15 @@ GITHUB = "https://github.com/MedDarify/"
 
 # file name, title, color, repository or a folder in one, kind, what it does, main tools. The newest project comes first.
 PROJECTS = [
+    ("alpenglow", "Alpenglow", "#2b4bf2", "Alpenglow", "Sales teams",
+     "Gives every customer a warmth, and shows who goes cold before it is too late. One Rust server behind it.",
+     ["Next.js", "Rust", "Axum", "SeaORM", "PostgreSQL", "Kubernetes"]),
+    ("quarterdeck", "Quarterdeck", "#00c46f", "quarterdeck", "Sales forecast",
+     "Shows where a sales quarter ends while you can still change it. Every deal moves the forecast at once.",
+     ["Next.js", "Rust", "Axum", "SeaORM", "PostgreSQL", "Kubernetes"]),
+    ("latchkey", "Latchkey", "#a8432f", "latchkey", "Holiday homes",
+     "Rents out homes across Morocco, and your phone is the key. Seven Go services over Kafka.",
+     ["Next.js", "Go", "Apache Kafka", "Kubernetes", "Terraform", "Argo CD"]),
     ("porchlight", "Porchlight", "#14392f", "Rust/tree/main/porchlight", "AI team for a shop",
      "Picks up the phone, answers chats and books visits, also at night. Four NestJS services over Kafka.",
      ["Next.js", "NestJS", "Apache Kafka", "PostgreSQL", "Three.js", "Docker"]),
@@ -42,6 +52,7 @@ PROJECTS = [
 ]
 SMALL, SPACE = (400, 392), (4, 5)
 WIDE = (2 * SMALL[0] + 2 * SPACE[0] + 4, 372)
+WIDE_CARDS = 2 - len(PROJECTS) % 2
 
 
 def shot_file(name, theme):
@@ -89,7 +100,7 @@ def draw(name, heading, color, kind, about, tools, wide):
 def readme_block():
     cards = "\n".join(
         f'  <a href="{GITHUB}{repo}"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-{name}-light.svg" />'
-        f'<img src="assets/project-{name}.svg" width="{(SMALL if i else WIDE)[0] + 2 * SPACE[0]}" alt="{heading}. {about} Built with {", ".join(tools)}." /></picture></a>'
+        f'<img src="assets/project-{name}.svg" width="{(WIDE if i < WIDE_CARDS else SMALL)[0] + 2 * SPACE[0]}" alt="{heading}. {about} Built with {", ".join(tools)}." /></picture></a>'
         for i, (name, heading, _, repo, _, about, tools) in enumerate(PROJECTS))
     return f'{START}\n<p align="center">\n{cards}\n</p>\n{END}'
 
@@ -99,7 +110,7 @@ def main():
     if START not in content or END not in content:
         sys.exit(f"README.md needs the lines {START} and {END} around the projects.")
     for index, (name, heading, color, _, kind, about, tools) in enumerate(PROJECTS):
-        save(f"project-{name}", draw(name, heading, color, kind, about, tools, index == 0))
+        save(f"project-{name}", draw(name, heading, color, kind, about, tools, index < WIDE_CARDS))
         for theme, suffix in (("dark", ""), ("light", "-light")):
             file = ASSETS / f"project-{name}{suffix}.svg"
             file.write_text(file.read_text(encoding="utf-8").replace("@picture@", shot_file(name, theme)), encoding="utf-8")

@@ -22,7 +22,7 @@ STACK = {
                 "JWT", "Apache Kafka", "RabbitMQ", "Microservices"],
     "Data": ["PostgreSQL", "MariaDB", "Prisma", "TypeORM", "SeaORM", "Hibernate"],
     "DevOps": ["Docker", "Docker Compose", "Kubernetes", "Nginx", "Git", "GitHub", "npm",
-               "Jenkins", "SonarQube", "Jaeger"],
+               "Jenkins", "SonarQube", "Jaeger", "Terraform", "Ansible", "Argo CD", "Helm"],
 }
 # Panels per line, each with its number of columns.
 LAYOUT = [[("Languages", 4), ("Frontend", 4)], [("Backend", 7)], [("Data", 3), ("DevOps", 7)]]

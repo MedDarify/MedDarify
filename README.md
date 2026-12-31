@@ -27,7 +27,10 @@ I'm a **full-stack software engineer** and a **computer science student at [1337
 
 <!-- projects:start, written by scripts/project_cards.py -->
 <p align="center">
-  <a href="https://github.com/MedDarify/Rust/tree/main/porchlight"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-porchlight-light.svg" /><img src="assets/project-porchlight.svg" width="820" alt="Porchlight. Picks up the phone, answers chats and books visits, also at night. Four NestJS services over Kafka. Built with Next.js, NestJS, Apache Kafka, PostgreSQL, Three.js, Docker." /></picture></a>
+  <a href="https://github.com/MedDarify/Alpenglow"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-alpenglow-light.svg" /><img src="assets/project-alpenglow.svg" width="820" alt="Alpenglow. Gives every customer a warmth, and shows who goes cold before it is too late. One Rust server behind it. Built with Next.js, Rust, Axum, SeaORM, PostgreSQL, Kubernetes." /></picture></a>
+  <a href="https://github.com/MedDarify/quarterdeck"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-quarterdeck-light.svg" /><img src="assets/project-quarterdeck.svg" width="820" alt="Quarterdeck. Shows where a sales quarter ends while you can still change it. Every deal moves the forecast at once. Built with Next.js, Rust, Axum, SeaORM, PostgreSQL, Kubernetes." /></picture></a>
+  <a href="https://github.com/MedDarify/latchkey"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-latchkey-light.svg" /><img src="assets/project-latchkey.svg" width="408" alt="Latchkey. Rents out homes across Morocco, and your phone is the key. Seven Go services over Kafka. Built with Next.js, Go, Apache Kafka, Kubernetes, Terraform, Argo CD." /></picture></a>
+  <a href="https://github.com/MedDarify/Rust/tree/main/porchlight"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-porchlight-light.svg" /><img src="assets/project-porchlight.svg" width="408" alt="Porchlight. Picks up the phone, answers chats and books visits, also at night. Four NestJS services over Kafka. Built with Next.js, NestJS, Apache Kafka, PostgreSQL, Three.js, Docker." /></picture></a>
   <a href="https://github.com/MedDarify/gloam"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-gloam-light.svg" /><img src="assets/project-gloam.svg" width="408" alt="Gloam. Chat with your files, write, draw and answer mail. Letters an agent writes wait for your yes. Built with Next.js, NestJS, TypeORM, PostgreSQL, Jenkins, Docker." /></picture></a>
   <a href="https://github.com/MedDarify/waybill"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-waybill-light.svg" /><img src="assets/project-waybill.svg" width="408" alt="Waybill. Finds the load that will be late, and agents propose what to do. Six Go services over RabbitMQ. Built with Next.js, Go, Gin, RabbitMQ, PostgreSQL, Three.js." /></picture></a>
   <a href="https://github.com/MedDarify/suture"><picture><source media="(prefers-color-scheme: light)" srcset="assets/project-suture-light.svg" /><img src="assets/project-suture.svg" width="408" alt="Suture. Tells a group of clinics what needs a decision today. Six Spring Boot services over gRPC. Built with Next.js, Java, Spring Boot, gRPC, PostgreSQL, Three.js." /></picture></a>
@@ -76,7 +79,7 @@ I'm a **full-stack software engineer** and a **computer science student at [1337
 - **Frontend:** React, Next.js, Redux, React Query, React Hook Form, React Router, Tailwind CSS, shadcn/ui, daisyUI, Sass, Chart.js, Three.js
 - **Backend:** NestJS, Node.js, Spring Boot, Gin, Axum, FastAPI, GraphQL, gRPC, REST, Socket.io, JWT, Apache Kafka, RabbitMQ, Microservices
 - **Data:** PostgreSQL, MariaDB, Prisma, TypeORM, SeaORM, Hibernate
-- **DevOps:** Docker, Docker Compose, Kubernetes, Nginx, Git, GitHub, npm, Jenkins, SonarQube, Jaeger
+- **DevOps:** Docker, Docker Compose, Kubernetes, Nginx, Git, GitHub, npm, Jenkins, SonarQube, Jaeger, Terraform, Ansible, Argo CD, Helm
 
 </details>
 <!-- stack:end -->
