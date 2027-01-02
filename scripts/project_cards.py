@@ -19,8 +19,11 @@ GITHUB = "https://github.com/MedDarify/"
 
 # file name, title, color, repository or a folder in one, kind, what it does, main tools. The newest project comes first.
 PROJECTS = [
+    ("firstbell", "Firstbell", "#cabff7", "Firstbell", "Sports training",
+     "Guides you through twelve sports, and an athlete in 3D shows you every move. One Spring Boot server does the rest.",
+     ["Next.js", "Java", "Spring Boot", "PostgreSQL", "Three.js", "Kubernetes"]),
     ("alpenglow", "Alpenglow", "#2b4bf2", "Alpenglow", "Sales teams",
-     "Gives every customer a warmth, and shows who goes cold before it is too late. One Rust server behind it.",
+     "Gives every customer a warmth, and shows who goes cold. One Rust server behind it.",
      ["Next.js", "Rust", "Axum", "SeaORM", "PostgreSQL", "Kubernetes"]),
     ("quarterdeck", "Quarterdeck", "#00c46f", "quarterdeck", "Sales forecast",
      "Shows where a sales quarter ends while you can still change it. Every deal moves the forecast at once.",
